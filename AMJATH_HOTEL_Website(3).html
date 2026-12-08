@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#147a45">
+<title>AMJATH HOTEL | Food Ordering</title>
+<style>
+:root{--green:#147a45;--dark:#0d3824;--light:#eff8f1;--gold:#f3c969}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f7faf7;color:#183326}
+header{background:linear-gradient(135deg,#0d3824,#16834b);color:white;padding:25px 18px 30px;text-align:center}
+.logo{width:72px;height:72px;border:2px solid #ffffff99;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;font-size:25px;font-weight:800;color:var(--gold)}
+h1{margin:4px 0;font-size:30px;letter-spacing:1px}header p{margin:8px 0 0;color:#e4f4e8}
+nav{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:13px;background:white;position:sticky;top:0;z-index:2;box-shadow:0 2px 10px #0000000d}
+nav a{color:var(--green);text-decoration:none;font-weight:700;font-size:14px;padding:8px 11px;border-radius:20px}
+main{max-width:980px;margin:auto;padding:18px}
+.hero{background:var(--light);border:1px solid #d9ecdf;border-radius:18px;padding:22px;text-align:center}
+.hero h2{color:var(--dark);margin:0 0 8px}.hero p{line-height:1.55;margin:8px 0 16px}
+.btn{display:inline-block;background:var(--green);color:white;text-decoration:none;border:0;border-radius:24px;padding:12px 18px;font-weight:700;cursor:pointer}
+h2.section{color:var(--dark);margin:26px 0 12px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.item{background:white;border:1px solid #e2ebe4;border-radius:14px;padding:15px;box-shadow:0 3px 12px #173b2510}
+.item h3{margin:0 0 6px;color:var(--dark)}.item p{margin:0 0 12px;color:#587064;font-size:14px;min-height:34px}
+.item .price{font-weight:700;color:var(--green);margin-bottom:10px}
+.item button{width:100%;background:#e7f4ea;color:var(--green);border:1px solid #c9e4d1;border-radius:9px;padding:10px;font-weight:700;cursor:pointer}
+.cart{background:white;border:1px solid #dce9df;border-radius:15px;padding:17px;margin-top:25px}
+.cart-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #edf1ed}
+.cart-row button{border:0;background:#fce9e7;color:#a22;border-radius:6px;padding:4px 8px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d5e2d8;border-radius:9px;font:inherit;background:white}
+.wide{grid-column:1/-1}.note{font-size:13px;color:#66786d}
+footer{background:#103b27;color:white;text-align:center;padding:24px 16px;margin-top:30px;line-height:1.7}
+footer a{color:#d9f3df}
+@media(max-width:560px){.fields{grid-template-columns:1fr}.wide{grid-column:auto}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">AH</div>
+  <h1>AMJATH HOTEL</h1>
+  <p>Fresh food • Friendly service • Pickup orders</p>
+</header>
+<nav>
+  <a href="#home">Home</a><a href="#menu">Menu</a><a href="#order">My Order</a><a href="#contact">Contact</a>
+</nav>
+<main>
+<section class="hero" id="home">
+  <h2>Welcome to AMJATH HOTEL!</h2>
+  <p>Enjoy delicious Sri Lankan food and fresh short eats. Order online and collect your food from our hotel.</p>
+  <a class="btn" href="#menu">View Menu</a>
+</section>
+
+<section id="menu">
+<h2 class="section">Our Menu</h2>
+<div class="menu" id="menuItems">
+  <article class="item"><h3>Vegetable Roti</h3><p>Fresh roti filled with a tasty vegetable mixture.</p><div class="price">Price: Contact us</div><button onclick="addItem('Vegetable Roti')">Add to Order</button></article>
+  <article class="item"><h3>Chicken Roti</h3><p>Soft roti filled with flavourful chicken filling.</p><div class="price">Price: Contact us</div><button onclick="addItem('Chicken Roti')">Add to Order</button></article>
+  <article class="item"><h3>Egg Roti</h3><p>Freshly prepared roti with egg.</p><div class="price">Price: Contact us</div><button onclick="addItem('Egg Roti')">Add to Order</button></article>
+  <article class="item"><h3>Fish Rolls</h3><p>Crispy rolls with a delicious fish filling.</p><div class="price">Price: Contact us</div><button onclick="addItem('Fish Rolls')">Add to Order</button></article>
+  <article class="item"><h3>Chicken Rolls</h3><p>Crispy rolls filled with seasoned chicken.</p><div class="price">Price: Contact us</div><button onclick="addItem('Chicken Rolls')">Add to Order</button></article>
+  <article class="item"><h3>Egg Patties</h3><p>Golden pastry with a tasty egg filling.</p><div class="price">Price: Contact us</div><button onclick="addItem('Egg Patties')">Add to Order</button></article>
+  <article class="item"><h3>Vegetable Patties</h3><p>Golden pastry filled with vegetables.</p><div class="price">Price: Contact us</div><button onclick="addItem('Vegetable Patties')">Add to Order</button></article>
+  <article class="item"><h3>Parippu Wade</h3><p>Traditional crispy dhal fritters.</p><div class="price">Price: Contact us</div><button onclick="addItem('Parippu Wade')">Add to Order</button></article>
+  <article class="item"><h3>Ulundu Wade</h3><p>Classic savoury urad dhal fritters.</p><div class="price">Price: Contact us</div><button onclick="addItem('Ulundu Wade')">Add to Order</button></article>
+  <article class="item"><h3>Wattalappam? No — Wattal Wade</h3><p>Traditional crispy vadai-style snack.</p><div class="price">Price: Contact us</div><button onclick="addItem('Wattal Wade')">Add to Order</button></article>
+  <article class="item"><h3>Ediyappam</h3><p>Soft, delicate string hoppers.</p><div class="price">Price: Contact us</div><button onclick="addItem('Ediyappam')">Add to Order</button></article>
+  <article class="item"><h3>Paratha</h3><p>Soft, flaky layered flatbread.</p><div class="price">Price: Contact us</div><button onclick="addItem('Paratha')">Add to Order</button></article>
+  <article class="item"><h3>Chicken Curry</h3><p>Traditional chicken curry with aromatic spices.</p><div class="price">Price: Contact us</div><button onclick="addItem('Chicken Curry')">Add to Order</button></article>
+  <article class="item"><h3>Dhal Curry</h3><p>Homestyle dhal curry, gently spiced.</p><div class="price">Price: Contact us</div><button onclick="addItem('Dhal Curry')">Add to Order</button></article>
+  <article class="item"><h3>Potato Curry</h3><p>Soft potatoes cooked in a Sri Lankan-style curry.</p><div class="price">Price: Contact us</div><button onclick="addItem('Potato Curry')">Add to Order</button></article>
+</div>
+</section>
+
+<section class="cart" id="order">
+<h2 class="section" style="margin-top:0">Your Pickup Order</h2>
+<div id="cartList"><p class="note">Your order is empty. Add items from the menu.</p></div>
+<div class="fields">
+<input id="customer" placeholder="Customer name" autocomplete="name">
+<input id="phone" placeholder="Phone number" inputmode="tel">
+<input id="pickup" class="wide" type="datetime-local" aria-label="Pickup date and time">
+<textarea id="notes" class="wide" rows="2" placeholder="Special notes (optional)"></textarea>
+</div>
+<p class="note">Pickup only. Please confirm item prices and availability with us on WhatsApp.</p>
+<button class="btn" style="width:100%" onclick="sendOrder()">Send Order via WhatsApp</button>
+</section>
+
+<section id="contact">
+<h2 class="section">Contact & Location</h2>
+<div class="item">
+<p><strong>AMJATH HOTEL</strong><br>9th Mile Post, Hathara Liyadda Road, Mawathagama, Sri Lanka</p>
+<p>Phone / WhatsApp: <a href="tel:+94766347900">076 634 7900</a> / <a href="tel:+94776588874">077 658 8874</a></p>
+<a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/t63eZnoU6nypGqgb6?g_st=ac">Open Google Maps</a>
+</div>
+</section>
+</main>
+<footer>
+<strong>AMJATH HOTEL</strong><br>
+9th Mile Post, Hathara Liyadda Road, Mawathagama, Sri Lanka<br>
+WhatsApp: 076 634 7900
+</footer>
+<script>
+const cart = {};
+function addItem(name){cart[name]=(cart[name]||0)+1;renderCart();}
+function removeItem(name){if(cart[name]>1)cart[name]--;else delete cart[name];renderCart();}
+function renderCart(){
+ const el=document.getElementById('cartList'), names=Object.keys(cart);
+ if(!names.length){el.innerHTML='<p class="note">Your order is empty. Add items from the menu.</p>';return;}
+ el.innerHTML=names.map(n=>`<div class="cart-row"><span>${n} × ${cart[n]}</span><span><button onclick="removeItem('${n.replace(/'/g,"\\'")}')">−</button> <button onclick="addItem('${n.replace(/'/g,"\\'")}')">+</button></span></div>`).join('');
+}
+function sendOrder(){
+ const names=Object.keys(cart);
+ if(!names.length){alert('Please add at least one item.');return;}
+ const customer=document.getElementById('customer').value.trim();
+ const phone=document.getElementById('phone').value.trim();
+ const pickup=document.getElementById('pickup').value;
+ if(!customer||!phone||!pickup){alert('Please enter your name, phone number and pickup time.');return;}
+ const lines=names.map(n=>`${n} x ${cart[n]}`).join('\n');
+ const msg=`AMJATH HOTEL - Pickup Order\nName: ${customer}\nPhone: ${phone}\nPickup time: ${pickup}\n\nOrder:\n${lines}\n\nNotes: ${document.getElementById('notes').value.trim()||'None'}\n\nPlease confirm availability and total price.`;
+ window.open('https://wa.me/94766347900?text='+encodeURIComponent(msg),'_blank');
+}
+</script>
+</body>
+</html>
